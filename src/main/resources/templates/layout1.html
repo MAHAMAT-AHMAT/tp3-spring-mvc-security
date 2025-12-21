@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${pageTitle} ?: 'Products Management'">Produits</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.5/css/bootstrap.min.css"/>
+    <style>
+        body {
+            font-family: "Georgia", serif;
+            background: #f6f7fb;
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+
+        .page-header {
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-compact {
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .table-actions button {
+            margin-right: .35rem;
+        }
+
+        .muted {
+            color: #6c757d;
+        }
+    </style>
+    <script src="/webjars/bootstrap/5.3.5/js/bootstrap.bundle.js"></script>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark" style="background:#041ae0;">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">Gestion de Produits</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="userMenu" role="button" data-bs-toggle="dropdown">
+                        <span sec:authentication="name">Utilisateur</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                        <li><a class="dropdown-item" th:href="@{/logout}">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <header class="page-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 th:text="${pageTitle} ?: 'Produits'">Produits</h1>
+                <p class="muted">Gestion CRUD du catalogue de produits</p>
+            </div>
+            <div>
+                <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+                <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+            </div>
+        </div>
+    </header>
+
+    <div layout:fragment="content1"></div>
+
+</main>
+</body>
+</html>
